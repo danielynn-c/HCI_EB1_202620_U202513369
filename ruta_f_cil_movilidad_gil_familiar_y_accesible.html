@@ -1,0 +1,2056 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruta Fácil — Movilidad Ágil, Familiar y Accesible</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            cream: {
+              50: '#FDFBF7',
+              100: '#FAF6F0',
+              200: '#F4ECE1',
+              300: '#E8DAC8'
+            },
+            petrol: {
+              50: '#E6F3F4',
+              100: '#CBE6E8',
+              600: '#145E63',
+              700: '#0F4C5C',
+              800: '#0B3A47'
+            },
+            tangerine: {
+              50: '#FFF3E6',
+              100: '#FFEDD5',
+              400: '#FB923C',
+              500: '#F97316',
+              600: '#EA580C',
+              700: '#C2410C'
+            }
+          },
+          boxShadow: {
+            soft: '0 8px 28px -6px rgba(15, 76, 92, 0.08), 0 2px 8px -2px rgba(15, 23, 42, 0.04)',
+            card: '0 4px 18px -4px rgba(15, 76, 92, 0.06), 0 1px 4px rgba(15, 23, 42, 0.03)',
+            elevated: '0 20px 44px -10px rgba(15, 76, 92, 0.16), 0 4px 12px rgba(15, 23, 42, 0.06)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #FAF6F0;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    }
+
+    .glass-header {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.24s ease-out forwards;
+    }
+
+    @keyframes pulseWave {
+      0%, 100% {
+        transform: scaleY(0.32);
+        opacity: 0.55;
+      }
+      50% {
+        transform: scaleY(1);
+        opacity: 1;
+      }
+    }
+
+    .wave-bar {
+      animation: pulseWave 0.95s ease-in-out infinite;
+      transform-origin: center;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.12s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.24s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.36s; }
+    .wave-bar:nth-child(5) { animation-delay: 0.48s; }
+  </style>
+</head>
+<body class="min-h-screen bg-[#FAF6F0] text-slate-800 pb-20 md:pb-12">
+
+  <!-- =====================================================================
+       ENCABEZADO FIJO PRINCIPAL (LOGO, SALUDO, CONTADOR Y NAVEGACIÓN)
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 glass-header border-b border-[#E8DAC8]/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-[74px] flex items-center justify-between gap-3">
+      <!-- Logo y Saludo -->
+      <button
+        type="button"
+        onclick="switchView('express')"
+        class="flex items-center gap-3 text-left focus:outline-none group min-w-0"
+        aria-label="Ir a Ruta Express"
+      >
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#0F4C5C] to-[#145E63] flex items-center justify-center text-white shadow-sm group-hover:scale-[1.03] transition-transform shrink-0 relative">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s7-5.5 7-12a7 7 0 1 0-14 0c0 6.5 7 12 7 12Z" />
+            <circle cx="12" cy="10" r="2.6" fill="#F97316" stroke="#F97316" />
+          </svg>
+        </div>
+        <div class="leading-tight min-w-0">
+          <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-[#0F4C5C] block">Ruta Fácil</span>
+          <span id="headerGreeting" class="text-[11px] sm:text-xs font-medium text-slate-500 truncate block">
+            Hola, Andrea • Lima, Perú
+          </span>
+        </div>
+      </button>
+
+      <!-- Navegación Escritorio (3 Segmentos) -->
+      <nav aria-label="Segmentos de Ruta Fácil" class="hidden md:flex items-center gap-1 bg-[#FAF6F0] p-1.5 rounded-2xl border border-[#E8DAC8]">
+        <button
+          type="button"
+          id="desk-tab-express"
+          onclick="switchView('express')"
+          class="desk-nav-btn px-4 py-2 rounded-xl text-xs lg:text-sm font-bold transition-all flex items-center gap-2 bg-[#0F4C5C] text-white shadow-sm"
+        >
+          <svg class="w-4 h-4 text-[#FB923C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+          </svg>
+          <span>Ruta Express</span>
+        </button>
+
+        <button
+          type="button"
+          id="desk-tab-cuidadores"
+          onclick="switchView('cuidadores')"
+          class="desk-nav-btn px-4 py-2 rounded-xl text-xs lg:text-sm font-semibold transition-all flex items-center gap-2 text-[#0F4C5C] hover:bg-white"
+        >
+          <svg class="w-4 h-4 text-[#EA580C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <span>Cuidadores</span>
+        </button>
+
+        <button
+          type="button"
+          id="desk-tab-facil"
+          onclick="switchView('facil')"
+          class="desk-nav-btn px-4 py-2 rounded-xl text-xs lg:text-sm font-semibold transition-all flex items-center gap-2 text-[#0F4C5C] hover:bg-white"
+        >
+          <svg class="w-4 h-4 text-[#145E63]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+            <line x1="9" y1="9" x2="9.01" y2="9" />
+            <line x1="15" y1="9" x2="15.01" y2="9" />
+          </svg>
+          <span>Modo Fácil</span>
+        </button>
+      </nav>
+
+      <!-- Contador de Rutas Programadas -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          onclick="scrollToExpressCalendar()"
+          class="px-3.5 py-2 rounded-xl bg-[#FFF3E6] hover:bg-[#FFEDD5] text-[#C2410C] text-xs font-bold flex items-center gap-2 border border-[#F97316]/25 transition-colors"
+          title="Ver rutas programadas"
+        >
+          <svg class="w-4 h-4 text-[#EA580C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span class="hidden sm:inline">Programadas</span>
+          <span id="scheduledCountBadge" class="px-2 py-0.5 rounded-full bg-[#EA580C] text-white text-[11px] font-extrabold">4</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navegación Móvil Visible -->
+    <div class="md:hidden border-t border-[#E8DAC8]/70 bg-white/95 px-3 py-2">
+      <div class="max-w-xl mx-auto grid grid-cols-3 gap-1.5 bg-[#FAF6F0] p-1 rounded-2xl border border-[#E8DAC8]">
+        <button
+          type="button"
+          id="mob-tab-express"
+          onclick="switchView('express')"
+          class="mob-nav-btn py-2 px-2 rounded-xl text-xs font-bold transition-all text-center bg-[#0F4C5C] text-white shadow-xs"
+        >
+          Ruta Express
+        </button>
+        <button
+          type="button"
+          id="mob-tab-cuidadores"
+          onclick="switchView('cuidadores')"
+          class="mob-nav-btn py-2 px-2 rounded-xl text-xs font-semibold transition-all text-center text-[#0F4C5C]"
+        >
+          Cuidadores
+        </button>
+        <button
+          type="button"
+          id="mob-tab-facil"
+          onclick="switchView('facil')"
+          class="mob-nav-btn py-2 px-2 rounded-xl text-xs font-semibold transition-all text-center text-[#0F4C5C]"
+        >
+          Modo Fácil
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notificación Toast de Visibilidad del Estado del Sistema -->
+  <div
+    id="toastBanner"
+    role="status"
+    aria-live="polite"
+    class="hidden fixed top-20 right-4 sm:right-6 z-50 max-w-sm bg-[#0F4C5C] text-white px-4 py-3 rounded-2xl shadow-elevated flex items-center gap-3 text-xs sm:text-sm font-medium animate-fade-up border border-white/10"
+  >
+    <span class="w-2.5 h-2.5 rounded-full bg-[#F97316] shrink-0"></span>
+    <span id="toastMessage">Acción realizada</span>
+  </div>
+
+  <!-- =====================================================================
+       SEGMENTO 1: RUTA EXPRESS (PERSONAS CON POCO TIEMPO DISPONIBLE)
+       ===================================================================== -->
+  <main id="view-express" class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-7 space-y-6">
+
+    <!-- Buscador Rápido + IA Recomendador Integrado + Filtros Múltiples -->
+    <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-[#E8DAC8]/80 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF3E6] text-[#EA580C] text-[11px] font-bold uppercase tracking-wide border border-[#F97316]/25">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#EA580C]"></span>
+            Menos tiempo en pantalla, más puntualidad
+          </span>
+          <h1 class="font-display text-xl sm:text-2xl font-extrabold text-[#0F4C5C] mt-1.5">
+            Encuentra tu mejor ruta en segundos
+          </h1>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 font-medium">
+          Origen base: <strong class="text-[#0F4C5C]">Miraflores, Lima</strong>
+        </p>
+      </div>
+
+      <!-- Barra de Búsqueda + Recomendador IA integrado debajo -->
+      <div class="space-y-3">
+        <div class="relative flex items-center">
+          <svg class="w-5 h-5 text-[#145E63] absolute left-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.35-4.35" />
+          </svg>
+          <input
+            id="expressSearchInput"
+            type="text"
+            onfocus="showSearchAiBox()"
+            oninput="applyExpressFilters()"
+            placeholder="Buscar destino, avenida o ruta (ej. San Isidro, Costa Verde, Miraflores)..."
+            class="w-full pl-11 pr-24 py-3.5 rounded-2xl bg-[#FAF6F0] border border-[#E8DAC8] focus:bg-white focus:border-[#EA580C] focus:ring-4 focus:ring-[#F97316]/15 text-sm text-slate-800 placeholder:text-slate-400 outline-none transition-all"
+          />
+          <button
+            id="clearExpressSearchBtn"
+            type="button"
+            onclick="clearExpressSearch()"
+            class="hidden absolute right-3 px-2.5 py-1.5 rounded-xl bg-[#F4ECE1] hover:bg-[#E8DAC8] text-[#0F4C5C] text-xs font-bold transition-colors"
+          >
+            Limpiar
+          </button>
+        </div>
+
+        <!-- Banner de Deshacer si el usuario rechazó la IA -->
+        <div id="expressAiUndoBanner" class="hidden bg-[#0F4C5C] text-white rounded-2xl px-4 py-3 flex items-center justify-between gap-3 text-xs sm:text-sm animate-fade-up">
+          <span>Recomendación IA rechazada. Puedes seguir explorando a tu ritmo.</span>
+          <button
+            type="button"
+            onclick="undoExpressAiReject()"
+            class="px-3 py-1.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold shrink-0 transition-colors"
+          >
+            Deshacer
+          </button>
+        </div>
+
+        <!-- Tarjeta IA Integrada en la Barra de Búsqueda -->
+        <div id="expressAiBox" class="bg-gradient-to-r from-[#FFF3E6] via-[#FAF6F0] to-[#E6F3F4]/70 rounded-2xl p-4 sm:p-5 border border-[#F97316]/30 shadow-xs space-y-3 animate-fade-up">
+          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EA580C] text-white text-[11px] font-bold">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                    <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z" />
+                  </svg>
+                  Recomendación IA según tu historial y preferencias
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white text-[#0F4C5C] text-[11px] font-bold border border-[#0F4C5C]/15">
+                  Tráfico: Poco • 16 min
+                </span>
+              </div>
+              <h2 class="font-display text-base sm:text-lg font-extrabold text-[#0F4C5C]">
+                Vía Expresa Sur → Centro Financiero San Isidro
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-600">
+                Basado en tus viajes de los jueves al mediodía y tu preferencia por evitar congestión en Av. Arequipa.
+              </p>
+
+              <!-- Revelación progresiva -->
+              <button
+                type="button"
+                onclick="toggleExpressAiWhy()"
+                class="text-xs font-bold text-[#0F4C5C] hover:text-[#EA580C] inline-flex items-center gap-1 pt-0.5 transition-colors"
+              >
+                <span id="expressAiWhyLabel">¿Por qué te sugerimos esto?</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+
+              <div id="expressAiWhyPanel" class="hidden mt-2 bg-white/90 rounded-xl p-3 border border-[#E8DAC8] text-xs text-slate-600 space-y-1 animate-fade-up">
+                <p><strong class="text-[#0F4C5C]">Historial guardado:</strong> Sueles viajar hacia San Isidro entre 12:30 y 14:00.</p>
+                <p><strong class="text-[#0F4C5C]">Ahorro estimado:</strong> 12 minutos menos que tu ruta habitual.</p>
+                <p><strong class="text-[#0F4C5C]">Control total:</strong> Nada se programa sin tu confirmación.</p>
+              </div>
+            </div>
+
+            <!-- Botones de Autonomía: Aceptar / Rechazar -->
+            <div class="flex flex-wrap sm:flex-nowrap lg:flex-col gap-2 shrink-0 lg:w-52">
+              <button
+                type="button"
+                onclick="acceptExpressAi()"
+                class="flex-1 py-2.5 px-4 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-display font-bold text-xs sm:text-sm shadow-sm transition-colors"
+              >
+                Aceptar recomendación
+              </button>
+              <button
+                type="button"
+                onclick="rejectExpressAi()"
+                class="flex-1 py-2.5 px-4 rounded-xl bg-white hover:bg-[#F4ECE1] text-[#0F4C5C] border border-[#E8DAC8] font-bold text-xs sm:text-sm transition-colors"
+              >
+                Rechazar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtros de Búsqueda con Selección Múltiple -->
+      <div class="pt-2 border-t border-[#F4ECE1] space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0F4C5C]">Filtros combinables (selección múltiple)</span>
+          <button
+            type="button"
+            onclick="resetExpressFilters()"
+            class="text-xs font-bold text-[#EA580C] hover:text-[#C2410C] px-2.5 py-1 rounded-lg hover:bg-[#FFF3E6] transition-colors"
+          >
+            Restablecer filtros
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
+          <!-- Selección múltiple: Tráfico -->
+          <div class="lg:col-span-4 flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-semibold text-slate-500 mr-1">Tráfico:</span>
+            <button type="button" data-traffic="Poco" onclick="toggleMultiFilter('traffic', 'Poco', this)" class="multi-chip px-3 py-1.5 rounded-xl text-xs font-bold border border-[#E8DAC8] bg-[#FAF6F0] text-[#0F4C5C] transition-all">Poco</button>
+            <button type="button" data-traffic="Mucho" onclick="toggleMultiFilter('traffic', 'Mucho', this)" class="multi-chip px-3 py-1.5 rounded-xl text-xs font-bold border border-[#E8DAC8] bg-[#FAF6F0] text-[#0F4C5C] transition-all">Mucho</button>
+            <button type="button" data-traffic="Bastante" onclick="toggleMultiFilter('traffic', 'Bastante', this)" class="multi-chip px-3 py-1.5 rounded-xl text-xs font-bold border border-[#E8DAC8] bg-[#FAF6F0] text-[#0F4C5C] transition-all">Bastante</button>
+          </div>
+
+          <!-- Selección múltiple: Modo -->
+          <div class="lg:col-span-5 flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-semibold text-slate-500 mr-1">Modo:</span>
+            <button type="button" data-mode="Auto" onclick="toggleMultiFilter('mode', 'Auto', this)" class="multi-chip px-3 py-1.5 rounded-xl text-xs font-bold border border-[#E8DAC8] bg-[#FAF6F0] text-[#0F4C5C] transition-all">Auto</button>
+            <button type="button" data-mode="Transporte público" onclick="toggleMultiFilter('mode', 'Transporte público', this)" class="multi-chip px-3 py-1.5 rounded-xl text-xs font-bold border border-[#E8DAC8] bg-[#FAF6F0] text-[#0F4C5C] transition-all">Transporte público</button>
+            <button type="button" data-mode="Bicicleta" onclick="toggleMultiFilter('mode', 'Bicicleta', this)" class="multi-chip px-3 py-1.5 rounded-xl text-xs font-bold border border-[#E8DAC8] bg-[#FAF6F0] text-[#0F4C5C] transition-all">Bicicleta</button>
+            <button type="button" data-mode="A pie" onclick="toggleMultiFilter('mode', 'A pie', this)" class="multi-chip px-3 py-1.5 rounded-xl text-xs font-bold border border-[#E8DAC8] bg-[#FAF6F0] text-[#0F4C5C] transition-all">A pie</button>
+          </div>
+
+          <!-- Tiempo máximo -->
+          <div class="lg:col-span-3 flex items-center justify-start lg:justify-end gap-2">
+            <label for="maxTimeSelect" class="text-xs font-semibold text-slate-500">Tiempo máx.:</label>
+            <select
+              id="maxTimeSelect"
+              onchange="applyExpressFilters()"
+              class="px-3 py-1.5 rounded-xl text-xs font-bold border border-[#E8DAC8] bg-[#FAF6F0] text-[#0F4C5C] outline-none focus:border-[#EA580C]"
+            >
+              <option value="all">Cualquiera</option>
+              <option value="20">Hasta 20 min</option>
+              <option value="30">Hasta 30 min</option>
+              <option value="45">Hasta 45 min</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tarjetas Resumidas de Rutas -->
+    <section aria-label="Tarjetas resumidas de rutas" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-display text-lg sm:text-xl font-extrabold text-[#0F4C5C]">Rutas disponibles ahora</h2>
+          <p id="expressResultsCount" class="text-xs text-slate-500 mt-0.5">Mostrando 6 rutas optimizadas</p>
+        </div>
+      </div>
+
+      <div id="expressRoutesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Renderizado dinámico -->
+      </div>
+
+      <div id="expressEmptyState" class="hidden bg-white rounded-3xl p-8 text-center border border-[#E8DAC8] space-y-3">
+        <p class="font-display font-bold text-base text-[#0F4C5C]">No hay rutas con esa combinación de filtros</p>
+        <p class="text-xs sm:text-sm text-slate-500">Prueba quitando un filtro de tráfico o ampliando el tiempo máximo.</p>
+        <button
+          type="button"
+          onclick="resetExpressFilters()"
+          class="px-4 py-2.5 rounded-xl bg-[#EA580C] text-white text-xs font-bold"
+        >
+          Mostrar todas las rutas
+        </button>
+      </div>
+    </section>
+
+    <!-- Calendario Personalizado (Diciembre 2026) -->
+    <section id="expressCalendarSection" class="bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-[#E8DAC8]/80 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#EA580C]">Planificación anticipada</span>
+          <h2 class="font-display text-lg sm:text-xl font-extrabold text-[#0F4C5C]">Calendario personalizado — Diciembre 2026</h2>
+          <p class="text-xs text-slate-500">Programa tus rutas según tu rutina o eventos con antelación</p>
+        </div>
+        <button
+          type="button"
+          onclick="openScheduleModal()"
+          class="px-4 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors self-start sm:self-auto"
+        >
+          + Programar ruta
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Grilla de días -->
+        <div class="lg:col-span-7 space-y-3">
+          <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-slate-400 uppercase">
+            <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+          </div>
+          <div id="expressCalendarGrid" class="grid grid-cols-7 gap-1.5">
+            <!-- Renderizado dinámico -->
+          </div>
+        </div>
+
+        <!-- Rutas del día seleccionado -->
+        <div class="lg:col-span-5 bg-[#FAF6F0] rounded-2xl p-4 border border-[#E8DAC8] flex flex-col justify-between space-y-3">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between border-b border-[#E8DAC8] pb-2.5">
+              <h3 id="expressSelectedDayTitle" class="font-display font-bold text-sm text-[#0F4C5C]">Jueves 10 de Diciembre</h3>
+              <span id="expressSelectedDayBadge" class="px-2.5 py-0.5 rounded-full bg-[#E6F3F4] text-[#0F4C5C] text-[11px] font-bold">2 rutas</span>
+            </div>
+            <div id="expressDayEventsList" class="space-y-2.5">
+              <!-- Renderizado dinámico -->
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="openScheduleModal()"
+            class="w-full py-2.5 rounded-xl bg-white hover:bg-[#FFF3E6] text-[#EA580C] border border-[#F97316]/30 text-xs font-bold transition-colors"
+          >
+            + Agregar evento en este día
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       SEGMENTO 2: CUIDADORES (PADRES DE FAMILIA / HIJOS MENORES)
+       ===================================================================== -->
+  <main id="view-cuidadores" class="hidden max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-7 space-y-6">
+
+    <!-- Perfiles Secundarios -->
+    <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-[#E8DAC8]/80 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6F3F4] text-[#0F4C5C] text-[11px] font-bold uppercase tracking-wide">
+            Organización Familiar
+          </span>
+          <h1 class="font-display text-xl sm:text-2xl font-extrabold text-[#0F4C5C] mt-1">
+            Perfiles secundarios y rutas de tu familia
+          </h1>
+        </div>
+        <button
+          type="button"
+          onclick="openNewProfileModal()"
+          class="px-4 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors self-start sm:self-auto"
+        >
+          + Crear perfil secundario
+        </button>
+      </div>
+
+      <div id="familyProfilesContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <!-- Renderizado dinámico -->
+      </div>
+    </section>
+
+    <!-- IA Recomendador de Organización para Conflictos de Horario -->
+    <section aria-label="Recomendador IA de conflictos familiares" class="bg-gradient-to-r from-[#0F4C5C] to-[#145E63] text-white rounded-3xl p-5 sm:p-6 shadow-soft space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-[#EA580C] flex items-center justify-center shrink-0 shadow-sm">
+            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+              <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z" />
+            </svg>
+          </div>
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#FFEDD5] block">IA Recomendador de Organización</span>
+            <h2 class="font-display text-base sm:text-lg font-extrabold">Detección de conflictos de horario entre perfiles</h2>
+          </div>
+        </div>
+        <span id="familyConflictBadge" class="px-3 py-1 rounded-full bg-white/15 text-xs font-bold">1 conflicto detectado</span>
+      </div>
+
+      <div id="familyConflictsContainer" class="space-y-3">
+        <!-- Renderizado dinámico -->
+      </div>
+    </section>
+
+    <!-- Calendario Familiar Filtrable + Resumen de Gastos Mensuales -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Calendario Familiar Filtrable -->
+      <section class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-[#E8DAC8]/80 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="font-display text-lg font-extrabold text-[#0F4C5C]">Calendario familiar — Dic 2026</h2>
+            <p class="text-xs text-slate-500">Filtra para ver a todos o solo las rutas de un familiar</p>
+          </div>
+          <select
+            id="familyCalendarFilterSelect"
+            onchange="onFamilyFilterChange(this.value)"
+            aria-label="Filtrar calendario por familiar"
+            class="px-3.5 py-2 rounded-xl bg-[#FAF6F0] border border-[#E8DAC8] text-xs font-bold text-[#0F4C5C] outline-none focus:border-[#EA580C]"
+          >
+            <!-- Opciones dinámicas -->
+          </select>
+        </div>
+
+        <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-slate-400 uppercase">
+          <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+        </div>
+        <div id="familyCalendarGrid" class="grid grid-cols-7 gap-1.5">
+          <!-- Renderizado dinámico -->
+        </div>
+
+        <div class="bg-[#FAF6F0] rounded-2xl p-4 border border-[#E8DAC8] space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span id="familySelectedDayLabel" class="text-xs font-bold text-[#0F4C5C]">Jueves 10 de Diciembre</span>
+            <span id="familySelectedDayCount" class="text-[11px] font-bold text-[#EA580C]">3 rutas</span>
+          </div>
+          <div id="familyDayRoutesList" class="space-y-2">
+            <!-- Renderizado dinámico -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Resumen de Gastos Mensuales -->
+      <section class="lg:col-span-5 bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-[#E8DAC8]/80 space-y-5 flex flex-col justify-between">
+        <div class="space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#EA580C]">Control mensual</span>
+              <h2 class="font-display text-lg font-extrabold text-[#0F4C5C]">Resumen de gastos</h2>
+            </div>
+            <select
+              id="expenseProfileFilter"
+              onchange="renderExpensesPanel()"
+              aria-label="Filtrar gastos por perfil"
+              class="px-3 py-1.5 rounded-xl bg-[#FAF6F0] border border-[#E8DAC8] text-xs font-bold text-[#0F4C5C] outline-none"
+            >
+              <!-- Opciones dinámicas -->
+            </select>
+          </div>
+
+          <!-- Total Mensual -->
+          <div class="bg-[#FAF6F0] rounded-2xl p-4 border border-[#E8DAC8] flex items-center justify-between">
+            <div>
+              <span class="text-xs font-semibold text-slate-500 block">Total del mes (Diciembre)</span>
+              <span id="monthlyExpenseTotal" class="font-display text-2xl sm:text-3xl font-extrabold text-[#0F4C5C]">S/ 0.00</span>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-[#FFF3E6] text-[#EA580C] text-xs font-bold border border-[#F97316]/25">
+              En vivo
+            </span>
+          </div>
+
+          <!-- Barras de Proporción por Categoría -->
+          <div id="expenseBarsContainer" class="space-y-3">
+            <!-- Renderizado dinámico: Taxis, Gasolina, Otros factores -->
+          </div>
+        </div>
+
+        <!-- Formulario Rápido: Registrar Gasto -->
+        <form onsubmit="addMonthlyExpense(event)" class="pt-4 border-t border-[#F4ECE1] space-y-2.5">
+          <p class="text-xs font-bold text-[#0F4C5C]">Registrar nuevo gasto</p>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="newExpenseCategory" class="px-3 py-2 rounded-xl bg-[#FAF6F0] border border-[#E8DAC8] text-xs font-semibold text-[#0F4C5C] outline-none">
+              <option value="Taxis">Taxis</option>
+              <option value="Gasolina">Gasolina</option>
+              <option value="Otros factores">Otros factores</option>
+            </select>
+            <select id="newExpenseProfile" class="px-3 py-2 rounded-xl bg-[#FAF6F0] border border-[#E8DAC8] text-xs font-semibold text-[#0F4C5C] outline-none">
+              <!-- Opciones dinámicas -->
+            </select>
+          </div>
+          <div class="flex gap-2">
+            <input
+              id="newExpenseAmount"
+              type="number"
+              min="1"
+              step="0.50"
+              required
+              placeholder="Monto en S/ (ej. 18.50)"
+              class="flex-1 px-3 py-2 rounded-xl bg-[#FAF6F0] border border-[#E8DAC8] text-xs font-semibold text-slate-800 outline-none focus:border-[#EA580C]"
+            />
+            <button
+              type="submit"
+              class="px-4 py-2 rounded-xl bg-[#0F4C5C] hover:bg-[#145E63] text-white text-xs font-bold transition-colors shrink-0"
+            >
+              Registrar gasto
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       SEGMENTO 3: MODO FÁCIL (POCA EXPERIENCIA TECNOLÓGICA)
+       ===================================================================== -->
+  <main id="view-facil" class="hidden max-w-4xl mx-auto px-4 sm:px-6 pt-5 sm:pt-7 space-y-6">
+
+    <!-- Cabecera Amigable de Alto Contraste -->
+    <section class="bg-white rounded-3xl p-6 sm:p-7 shadow-card border-2 border-[#0F4C5C]/15 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-[#FFF3E6] text-[#EA580C] text-xs font-extrabold uppercase tracking-wide border border-[#F97316]/30">
+          Modo Fácil • Letras grandes y pasos sencillos
+        </span>
+        <button
+          type="button"
+          onclick="toggleEasyGuide()"
+          id="toggleGuideBtn"
+          class="px-3.5 py-1.5 rounded-xl bg-[#E6F3F4] text-[#0F4C5C] text-sm font-bold hover:bg-[#CBE6E8] transition-colors"
+        >
+          Ocultar guía
+        </button>
+      </div>
+      <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0F4C5C] leading-snug">
+        Te acompañamos paso a paso en tu camino
+      </h1>
+      <p class="text-[18px] text-slate-600 leading-relaxed">
+        Elige una tarjeta con dibujo o conversa con nuestro asistente como si hablaras con un amigo.
+      </p>
+    </section>
+
+    <!-- 1. Guía Visual Interactiva de 3 Pasos -->
+    <section id="easyGuideSection" class="bg-[#FAF6F0] rounded-3xl p-6 border-2 border-[#E8DAC8] space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-display text-xl font-extrabold text-[#0F4C5C]">¿Cómo usar Ruta Fácil?</h2>
+        <span id="easyGuideStepCounter" class="px-3 py-1 rounded-full bg-white text-[#EA580C] text-sm font-extrabold border border-[#F97316]/30">
+          Paso 1 de 3
+        </span>
+      </div>
+
+      <div id="easyGuideContent" class="bg-white rounded-2xl p-5 border border-[#E8DAC8] flex flex-col sm:flex-row items-start sm:items-center gap-4">
+        <!-- Renderizado dinámico -->
+      </div>
+
+      <div class="flex items-center justify-between gap-3">
+        <button
+          type="button"
+          id="guidePrevBtn"
+          onclick="changeEasyGuideStep(-1)"
+          class="px-5 py-3 rounded-2xl bg-white border-2 border-[#0F4C5C]/20 text-[#0F4C5C] text-base font-bold hover:bg-[#F4ECE1] transition-colors"
+        >
+          ← Anterior
+        </button>
+        <button
+          type="button"
+          id="guideNextBtn"
+          onclick="changeEasyGuideStep(1)"
+          class="px-5 py-3 rounded-2xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-base font-bold transition-colors"
+        >
+          Siguiente →
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. Tarjetas Interactivas con Imagen Visual (4 Opciones Grandes) -->
+    <section class="space-y-4">
+      <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#0F4C5C]">
+        1. ¿Qué tipo de camino prefieres hoy?
+      </h2>
+      <div id="easyVisualCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Renderizado dinámico de 4 tarjetas visuales -->
+      </div>
+    </section>
+
+    <!-- 3. Barra de Progreso Interactiva de Ruta -->
+    <section id="easyProgressSection" class="bg-white rounded-3xl p-6 sm:p-7 shadow-soft border-2 border-[#0F4C5C]/20 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-sm font-bold text-[#EA580C] uppercase tracking-wide">2. Tu recorrido actual</span>
+          <h2 id="easyActiveRouteTitle" class="font-display text-2xl font-extrabold text-[#0F4C5C] mt-0.5">
+            Ruta más rápida: Parque Kennedy → Malecón
+          </h2>
+        </div>
+        <button
+          type="button"
+          onclick="resetEasyProgress()"
+          class="px-4 py-2.5 rounded-xl bg-[#FAF6F0] hover:bg-[#F4ECE1] text-[#0F4C5C] border border-[#E8DAC8] text-sm font-bold self-start sm:self-auto"
+        >
+          Reiniciar camino
+        </button>
+      </div>
+
+      <!-- Barra de Progreso Naranja -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-base font-bold">
+          <span id="easyProgressStatusText" class="text-[#0F4C5C]">0 de 4 puntos completados</span>
+          <span id="easyProgressPercent" class="text-[#EA580C]">0%</span>
+        </div>
+        <div class="w-full h-5 rounded-full bg-[#F4ECE1] overflow-hidden p-1">
+          <div id="easyProgressBarFill" class="h-full rounded-full bg-gradient-to-r from-[#F97316] to-[#EA580C] transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Tramos Coloreables -->
+      <div id="easyStepsList" class="space-y-3">
+        <!-- Renderizado dinámico -->
+      </div>
+
+      <!-- Botón Grande para Avanzar -->
+      <div class="pt-2">
+        <button
+          type="button"
+          id="easyAdvanceBtn"
+          onclick="advanceEasyStep()"
+          class="w-full py-4 px-6 rounded-2xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-display font-extrabold text-lg shadow-sm transition-colors"
+        >
+          ✓ Ya llegué a este punto
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. IA Conversacional por Voz o Texto -->
+    <section aria-label="Asistente conversacional de voz y texto" class="bg-white rounded-3xl p-6 sm:p-7 shadow-soft border-2 border-[#EA580C]/30 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#F4ECE1] pb-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-14 h-14 rounded-2xl bg-[#0F4C5C] text-white flex items-center justify-center shrink-0">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#0F4C5C]">Asistente Amigo</h2>
+            <p class="text-[17px] text-slate-600">Habla o escribe como si conversaras con una persona</p>
+          </div>
+        </div>
+
+        <!-- Botón Grande de Micrófono -->
+        <button
+          type="button"
+          id="voiceMicBtn"
+          onclick="toggleVoiceAssistant()"
+          class="px-5 py-3.5 rounded-2xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-display font-bold text-base flex items-center justify-center gap-2.5 shadow-sm transition-all shrink-0"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+            <line x1="12" y1="19" x2="12" y2="22" />
+          </svg>
+          <span id="voiceMicLabel">Hablar por voz</span>
+        </button>
+      </div>
+
+      <!-- Indicador Visual de Ondas Sonoras cuando Escucha -->
+      <div id="voiceListeningBar" class="hidden bg-[#FFF3E6] border border-[#F97316]/35 rounded-2xl p-4 flex items-center justify-between gap-4 animate-fade-up">
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-1 h-7">
+            <span class="wave-bar w-1.5 h-6 bg-[#EA580C] rounded-full"></span>
+            <span class="wave-bar w-1.5 h-6 bg-[#EA580C] rounded-full"></span>
+            <span class="wave-bar w-1.5 h-6 bg-[#EA580C] rounded-full"></span>
+            <span class="wave-bar w-1.5 h-6 bg-[#EA580C] rounded-full"></span>
+            <span class="wave-bar w-1.5 h-6 bg-[#EA580C] rounded-full"></span>
+          </div>
+          <span class="text-base font-bold text-[#0F4C5C]">Te estoy escuchando... dime a dónde quieres ir</span>
+        </div>
+      </div>
+
+      <!-- Historial del Chat -->
+      <div id="easyChatMessages" class="space-y-3 max-h-80 overflow-y-auto pr-1">
+        <!-- Renderizado dinámico -->
+      </div>
+
+      <!-- Botones Grandes de Frases Rápidas -->
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="sendEasyChat('Quiero ir a un lugar bonito')" class="px-4 py-2.5 rounded-2xl bg-[#FAF6F0] hover:bg-[#FFF3E6] border border-[#E8DAC8] text-[#0F4C5C] text-base font-bold transition-colors">
+          Quiero ir a un lugar bonito
+        </button>
+        <button type="button" onclick="sendEasyChat('Dame la ruta más rápida')" class="px-4 py-2.5 rounded-2xl bg-[#FAF6F0] hover:bg-[#FFF3E6] border border-[#E8DAC8] text-[#0F4C5C] text-base font-bold transition-colors">
+          Dame la ruta más rápida
+        </button>
+        <button type="button" onclick="sendEasyChat('¿Por dónde voy?')" class="px-4 py-2.5 rounded-2xl bg-[#FAF6F0] hover:bg-[#FFF3E6] border border-[#E8DAC8] text-[#0F4C5C] text-base font-bold transition-colors">
+          ¿Por dónde voy?
+        </button>
+        <button type="button" onclick="sendEasyChat('Ayúdame a usar la app')" class="px-4 py-2.5 rounded-2xl bg-[#FAF6F0] hover:bg-[#FFF3E6] border border-[#E8DAC8] text-[#0F4C5C] text-base font-bold transition-colors">
+          Ayúdame a usar la app
+        </button>
+      </div>
+
+      <!-- Campo de Texto Tradicional -->
+      <form onsubmit="handleEasyChatSubmit(event)" class="flex flex-col sm:flex-row gap-2.5">
+        <input
+          id="easyChatInput"
+          type="text"
+          placeholder="Escribe aquí tu pregunta con calma..."
+          class="flex-1 px-4 py-3.5 rounded-2xl bg-[#FAF6F0] border-2 border-[#E8DAC8] focus:bg-white focus:border-[#0F4C5C] text-lg text-slate-800 outline-none"
+        />
+        <button
+          type="submit"
+          class="px-6 py-3.5 rounded-2xl bg-[#0F4C5C] hover:bg-[#145E63] text-white font-display font-bold text-lg transition-colors shrink-0"
+        >
+          Enviar
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       MODAL 1: PROGRAMAR RUTA EN CALENDARIO (SEGMENTO 1)
+       ===================================================================== -->
+  <div id="scheduleModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-elevated border border-[#E8DAC8] space-y-4 animate-fade-up">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-lg font-extrabold text-[#0F4C5C]">Programar ruta en calendario</h3>
+        <button type="button" onclick="closeScheduleModal()" class="w-8 h-8 rounded-full bg-[#FAF6F0] text-slate-600 font-bold">✕</button>
+      </div>
+
+      <form onsubmit="saveScheduledRoute(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-[#0F4C5C] mb-1">Nombre del evento o rutina</label>
+          <input id="schedEventName" type="text" required placeholder="Ej. Reunión en San Isidro" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#E8DAC8] text-sm outline-none focus:border-[#EA580C]" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#0F4C5C] mb-1">Ruta</label>
+          <select id="schedRouteSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#E8DAC8] text-sm outline-none focus:border-[#EA580C]">
+            <!-- Opciones dinámicas -->
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#0F4C5C] mb-1">Día (Dic 2026)</label>
+            <input id="schedDayInput" type="number" min="1" max="31" value="10" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#E8DAC8] text-sm outline-none focus:border-[#EA580C]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#0F4C5C] mb-1">Hora de salida</label>
+            <input id="schedTimeInput" type="time" value="15:00" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#E8DAC8] text-sm outline-none focus:border-[#EA580C]" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeScheduleModal()" class="px-4 py-2.5 rounded-xl bg-[#FAF6F0] text-[#0F4C5C] text-xs font-bold">Cancelar</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-bold">Guardar en calendario</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: CREAR PERFIL SECUNDARIO (SEGMENTO 2)
+       ===================================================================== -->
+  <div id="newProfileModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-elevated border border-[#E8DAC8] space-y-4 animate-fade-up">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-lg font-extrabold text-[#0F4C5C]">Crear perfil secundario</h3>
+        <button type="button" onclick="closeNewProfileModal()" class="w-8 h-8 rounded-full bg-[#FAF6F0] text-slate-600 font-bold">✕</button>
+      </div>
+
+      <form onsubmit="saveNewFamilyProfile(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-[#0F4C5C] mb-1">Nombre</label>
+          <input id="profNameInput" type="text" required placeholder="Ej. Lucía" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#E8DAC8] text-sm outline-none focus:border-[#EA580C]" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#0F4C5C] mb-1">Parentesco</label>
+            <input id="profRelationInput" type="text" required placeholder="Ej. Hija menor" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#E8DAC8] text-sm outline-none focus:border-[#EA580C]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#0F4C5C] mb-1">Color identificador</label>
+            <select id="profColorInput" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#E8DAC8] text-sm outline-none">
+              <option value="#EA580C">Naranja</option>
+              <option value="#0F4C5C">Verde Petróleo</option>
+              <option value="#D97706">Ámbar</option>
+              <option value="#0D9488">Turquesa</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#0F4C5C] mb-1">Nota de rutina</label>
+          <input id="profNoteInput" type="text" placeholder="Ej. Talleres martes y jueves 4:00 p.m." class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#E8DAC8] text-sm outline-none focus:border-[#EA580C]" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeNewProfileModal()" class="px-4 py-2.5 rounded-xl bg-[#FAF6F0] text-[#0F4C5C] text-xs font-bold">Cancelar</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-bold">Crear perfil</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT PURO — ESTADO, RENDERIZADO E INTERACTIVIDAD COMPLETA
+       ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. ESTADO GLOBAL DE LA APLICACIÓN
+    // =========================================================================
+    const state = {
+      activeView: 'express',
+
+      // Segmento 1: Rutas Express
+      expressFilters: {
+        search: '',
+        traffic: [], // Selección múltiple: 'Poco', 'Mucho', 'Bastante'
+        mode: [],    // Selección múltiple: 'Auto', 'Transporte público', 'Bicicleta', 'A pie'
+        maxTime: 'all'
+      },
+      expressSelectedDay: 10,
+      expressHighlightedRouteId: null,
+      expressRoutes: [
+        {
+          id: 'r1',
+          name: 'Vía Expresa Sur',
+          destination: 'Centro Financiero San Isidro',
+          duration: 16,
+          traffic: 'Poco',
+          mode: 'Auto',
+          distance: '5.4 km',
+          tip: 'Salida directa por rampa Aramburú sin semáforos intermedios.',
+          svgType: 'expressway'
+        },
+        {
+          id: 'r2',
+          name: 'Corredor Costa Verde',
+          destination: 'Larcomar / Malecón Miraflores',
+          duration: 14,
+          traffic: 'Poco',
+          mode: 'Bicicleta',
+          distance: '4.1 km',
+          tip: 'Ciclovía continua con vista al mar y baja pendiente.',
+          svgType: 'coast'
+        },
+        {
+          id: 'r3',
+          name: 'Metropolitano Expreso 5',
+          destination: 'Estación Central — Centro de Lima',
+          duration: 24,
+          traffic: 'Mucho',
+          mode: 'Transporte público',
+          distance: '9.8 km',
+          tip: 'Carril exclusivo; mayor demanda entre 12:30 y 13:30.',
+          svgType: 'bus'
+        },
+        {
+          id: 'r4',
+          name: 'Av. Javier Prado Este',
+          destination: 'Jockey Plaza — Surco',
+          duration: 38,
+          traffic: 'Bastante',
+          mode: 'Auto',
+          distance: '8.9 km',
+          tip: 'Sugerimos usar calle paralela Av. San Borja Norte para ahorrar 7 min.',
+          svgType: 'city'
+        },
+        {
+          id: 'r5',
+          name: 'Paseo Arbolado El Olivar',
+          destination: 'Bosque El Olivar — San Isidro',
+          duration: 19,
+          traffic: 'Poco',
+          mode: 'A pie',
+          distance: '1.6 km',
+          tip: 'Veredas amplias, sombra natural y cruces peatonales seguros.',
+          svgType: 'park'
+        },
+        {
+          id: 'r6',
+          name: 'Av. Benavides — Óvalo Higuereta',
+          destination: 'Universidad Ricardo Palma',
+          duration: 29,
+          traffic: 'Mucho',
+          mode: 'Transporte público',
+          distance: '6.7 km',
+          tip: 'Paradero rápido frente a Parque Reducto cada 5 minutos.',
+          svgType: 'avenue'
+        }
+      ],
+      expressSchedule: [
+        { id: 's1', day: 10, time: '13:15', event: 'Almuerzo laboral', routeName: 'Vía Expresa Sur', destination: 'San Isidro' },
+        { id: 's2', day: 10, time: '18:30', event: 'Clase de yoga', routeName: 'Corredor Costa Verde', destination: 'Malecón Miraflores' },
+        { id: 's3', day: 12, time: '09:00', event: 'Reunión con clientes', routeName: 'Metropolitano Expreso 5', destination: 'Centro de Lima' },
+        { id: 's4', day: 15, time: '16:00', event: 'Compras rápidas', routeName: 'Av. Javier Prado Este', destination: 'Jockey Plaza' }
+      ],
+
+      // Segmento 2: Cuidadores
+      familySelectedFilter: 'all',
+      familySelectedDay: 10,
+      familyProfiles: [
+        { id: 'p1', name: 'Sofía', relation: 'Hija (8 años)', color: '#EA580C', note: 'Colegio + natación mar/jue' },
+        { id: 'p2', name: 'Mateo', relation: 'Hijo (5 años)', color: '#0F4C5C', note: 'Nido y taller de arte' },
+        { id: 'p3', name: 'Carlos', relation: 'Esposo', color: '#D97706', note: 'Oficina en San Borja' }
+      ],
+      familyRoutes: [
+        { id: 'fr1', profileId: 'p1', day: 10, time: '15:30', title: 'Salida de natación (Club Regatas)', route: 'Malecón Cisneros' },
+        { id: 'fr2', profileId: 'p2', day: 10, time: '15:35', title: 'Recogida del nido (San Isidro)', route: 'Av. Pardo y Aliaga' },
+        { id: 'fr3', profileId: 'p3', day: 10, time: '18:15', title: 'Retorno de oficina', route: 'Av. San Borja Norte' },
+        { id: 'fr4', profileId: 'p1', day: 11, time: '07:40', title: 'Entrada al colegio', route: 'Av. Angamos Oeste' },
+        { id: 'fr5', profileId: 'p2', day: 14, time: '16:00', title: 'Control pediátrico', route: 'Clínica Anglo Americana' }
+      ],
+      familyConflict: {
+        id: 'c1',
+        status: 'pending', // 'pending' | 'accepted' | 'rejected'
+        title: 'Cruce de horario hoy (Jue 10) entre Sofía y Mateo',
+        description: 'La salida de natación de Sofía (15:30) y la recogida de Mateo (15:35) tienen solo 5 minutos de diferencia y están a 18 minutos entre sí.',
+        suggestion: 'Mover la recogida de Mateo a las 16:05 (coordinado con tolerancia del nido) y tomar la ruta alterna por Av. Santa Cruz con tráfico Poco.',
+        details: 'Ahorras 14 minutos de espera y evitas el cuello de botella de Óvalo Gutiérrez a las 15:30.'
+      },
+      expenses: [
+        { id: 'e1', profileId: 'p1', category: 'Taxis', amount: 145.00 },
+        { id: 'e2', profileId: 'p2', category: 'Taxis', amount: 88.50 },
+        { id: 'e3', profileId: 'p3', category: 'Gasolina', amount: 260.00 },
+        { id: 'e4', profileId: 'p1', category: 'Gasolina', amount: 110.00 },
+        { id: 'e5', profileId: 'p2', category: 'Otros factores', amount: 64.00 },
+        { id: 'e6', profileId: 'p3', category: 'Otros factores', amount: 48.50 }
+      ],
+
+      // Segmento 3: Modo Fácil
+      easyGuideVisible: true,
+      easyGuideStep: 0,
+      easyGuideSteps: [
+        {
+          title: 'Paso 1: Elige cómo quieres viajar',
+          text: 'Toca una de las 4 tarjetas grandes con dibujos: la más rápida, la más bonita, una nueva o una al azar.'
+        },
+        {
+          title: 'Paso 2: Sigue tu barra de progreso',
+          text: 'Cada vez que llegues a un punto, toca el botón naranja. El paso cambiará a color verde petróleo para que sepas que ya lo hiciste.'
+        },
+        {
+          title: 'Paso 3: Conversa con tu Asistente Amigo',
+          text: 'Si tienes dudas, toca "Hablar por voz" o escribe en el cuadro. Te responderemos con palabras sencillas.'
+        }
+      ],
+      easySelectedCard: 'rapida',
+      easyRoutesMap: {
+        rapida: {
+          title: 'Ruta más rápida: Casa → Mercado Central Miraflores',
+          steps: ['Salir por puerta principal hacia Av. Pardo', 'Caminar 3 cuadras rectas hasta el semáforo', 'Cruzar frente a la farmacia', 'Llegada al Mercado Central']
+        },
+        bonita: {
+          title: 'Ruta más bonita: Parque Kennedy → Malecón del Amor',
+          steps: ['Iniciar frente a la iglesia del Parque Kennedy', 'Pasear por la alameda con árboles', 'Mirador de flores junto al acantilado', 'Llegada al Parque del Amor']
+        },
+        nueva: {
+          title: 'Ruta nueva: Barranco Cultural y Puente de los Suspiros',
+          steps: ['Bajada por Av. Pedro de Osma', 'Parada en la plaza principal con glorieta', 'Cruzar el Puente de los Suspiros', 'Llegada al mirador del mar']
+        },
+        azar: {
+          title: 'Ruta al azar: Paseo tranquilo por Bosque El Olivar',
+          steps: ['Entrada por calle La República', 'Caminata junto a los olivos antiguos', 'Descanso en la laguna de peces', 'Salida hacia cafetería tradicional']
+        }
+      },
+      easyCompletedSteps: 0,
+      easyListening: false,
+      easyChat: [
+        {
+          sender: 'ai',
+          text: '¡Hola! Soy tu Asistente Amigo. No tienes que preocuparte por botones difíciles: dime a dónde quieres ir o toca una frase rápida.'
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 2. UTILIDADES DE INTERFAZ (TOAST Y NAVEGACIÓN)
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(message) {
+      const banner = document.getElementById('toastBanner');
+      const text = document.getElementById('toastMessage');
+      text.textContent = message;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => banner.classList.add('hidden'), 3200);
+    }
+
+    function switchView(view) {
+      state.activeView = view;
+      const views = ['express', 'cuidadores', 'facil'];
+      views.forEach((v) => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
+
+        const deskBtn = document.getElementById(`desk-tab-${v}`);
+        if (deskBtn) {
+          deskBtn.className = v === view
+            ? 'desk-nav-btn px-4 py-2 rounded-xl text-xs lg:text-sm font-bold transition-all flex items-center gap-2 bg-[#0F4C5C] text-white shadow-sm'
+            : 'desk-nav-btn px-4 py-2 rounded-xl text-xs lg:text-sm font-semibold transition-all flex items-center gap-2 text-[#0F4C5C] hover:bg-white';
+        }
+
+        const mobBtn = document.getElementById(`mob-tab-${v}`);
+        if (mobBtn) {
+          mobBtn.className = v === view
+            ? 'mob-nav-btn py-2 px-2 rounded-xl text-xs font-bold transition-all text-center bg-[#0F4C5C] text-white shadow-xs'
+            : 'mob-nav-btn py-2 px-2 rounded-xl text-xs font-semibold transition-all text-center text-[#0F4C5C]';
+        }
+      });
+
+      const greetings = {
+        express: 'Hola, Andrea • Ruta Express',
+        cuidadores: 'Hola, Andrea • Panel de Cuidadores',
+        facil: 'Hola • Modo Fácil activado'
+      };
+      document.getElementById('headerGreeting').textContent = greetings[view];
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollToExpressCalendar() {
+      switchView('express');
+      setTimeout(() => {
+        document.getElementById('expressCalendarSection').scrollIntoView({ behavior: 'smooth' });
+      }, 120);
+    }
+
+    function updateScheduledBadge() {
+      document.getElementById('scheduledCountBadge').textContent = state.expressSchedule.length;
+    }
+
+    // =========================================================================
+    // 3. ILUSTRACIONES SVG EMBEBIDAS PARA TARJETAS DE RUTAS
+    // =========================================================================
+    function getRouteSvg(type) {
+      const svgs = {
+        expressway: `<svg viewBox="0 0 320 120" class="w-full h-32 object-cover" aria-hidden="true">
+          <rect width="320" height="120" fill="#E6F3F4"/>
+          <circle cx="265" cy="30" r="18" fill="#F97316" opacity="0.85"/>
+          <rect x="20" y="42" width="46" height="58" rx="6" fill="#0F4C5C" opacity="0.22"/>
+          <rect x="76" y="28" width="52" height="72" rx="6" fill="#0F4C5C" opacity="0.32"/>
+          <rect x="140" y="48" width="40" height="52" rx="6" fill="#145E63" opacity="0.25"/>
+          <path d="M0 100 Q110 72 320 96 L320 120 L0 120 Z" fill="#0F4C5C"/>
+          <path d="M18 106 Q125 84 300 104" stroke="#FAF6F0" stroke-width="3" stroke-dasharray="10 8" fill="none"/>
+        </svg>`,
+        coast: `<svg viewBox="0 0 320 120" class="w-full h-32 object-cover" aria-hidden="true">
+          <rect width="320" height="120" fill="#FFF3E6"/>
+          <circle cx="62" cy="34" r="20" fill="#FB923C"/>
+          <path d="M0 78 Q80 62 160 76 T320 74 L320 120 L0 120 Z" fill="#145E63"/>
+          <path d="M0 95 Q95 85 190 96 T320 92 L320 120 L0 120 Z" fill="#0F4C5C"/>
+          <path d="M0 108 L320 108" stroke="#FAF6F0" stroke-width="3" stroke-dasharray="8 8"/>
+        </svg>`,
+        bus: `<svg viewBox="0 0 320 120" class="w-full h-32 object-cover" aria-hidden="true">
+          <rect width="320" height="120" fill="#F4ECE1"/>
+          <rect x="0" y="92" width="320" height="28" fill="#0F4C5C"/>
+          <rect x="82" y="40" width="156" height="50" rx="12" fill="#EA580C"/>
+          <rect x="96" y="50" width="34" height="20" rx="4" fill="#FAF6F0"/>
+          <rect x="138" y="50" width="34" height="20" rx="4" fill="#FAF6F0"/>
+          <rect x="180" y="50" width="44" height="20" rx="4" fill="#FAF6F0"/>
+          <circle cx="116" cy="92" r="11" fill="#1E293B"/><circle cx="204" cy="92" r="11" fill="#1E293B"/>
+        </svg>`,
+        city: `<svg viewBox="0 0 320 120" class="w-full h-32 object-cover" aria-hidden="true">
+          <rect width="320" height="120" fill="#FAF6F0"/>
+          <rect x="30" y="34" width="44" height="66" rx="5" fill="#0F4C5C"/>
+          <rect x="86" y="18" width="54" height="82" rx="5" fill="#145E63"/>
+          <rect x="152" y="42" width="46" height="58" rx="5" fill="#0F4C5C" opacity="0.75"/>
+          <rect x="210" y="28" width="58" height="72" rx="5" fill="#EA580C" opacity="0.85"/>
+          <rect x="0" y="96" width="320" height="24" fill="#0F4C5C"/>
+        </svg>`,
+        park: `<svg viewBox="0 0 320 120" class="w-full h-32 object-cover" aria-hidden="true">
+          <rect width="320" height="120" fill="#E6F3F4"/>
+          <circle cx="80" cy="60" r="26" fill="#145E63"/>
+          <rect x="76" y="76" width="8" height="24" fill="#7C2D12"/>
+          <circle cx="230" cy="54" r="30" fill="#0F4C5C"/>
+          <rect x="226" y="76" width="8" height="24" fill="#7C2D12"/>
+          <path d="M0 98 Q160 80 320 98 L320 120 L0 120 Z" fill="#F4ECE1"/>
+          <circle cx="155" cy="30" r="14" fill="#F97316"/>
+        </svg>`,
+        avenue: `<svg viewBox="0 0 320 120" class="w-full h-32 object-cover" aria-hidden="true">
+          <rect width="320" height="120" fill="#FFF3E6"/>
+          <polygon points="130,120 152,44 168,44 190,120" fill="#0F4C5C"/>
+          <line x1="160" y1="52" x2="160" y2="116" stroke="#FAF6F0" stroke-width="3" stroke-dasharray="6 6"/>
+          <circle cx="70" cy="66" r="22" fill="#145E63" opacity="0.85"/>
+          <circle cx="250" cy="66" r="22" fill="#EA580C" opacity="0.8"/>
+        </svg>`
+      };
+      return svgs[type] || svgs.expressway;
+    }
+
+    // =========================================================================
+    // 4. SEGMENTO 1: RUTA EXPRESS (IA, FILTROS MÚLTIPLES, TARJETAS Y CALENDARIO)
+    // =========================================================================
+    function showSearchAiBox() {
+      const undo = document.getElementById('expressAiUndoBanner');
+      if (undo.classList.contains('hidden')) {
+        document.getElementById('expressAiBox').classList.remove('hidden');
+      }
+    }
+
+    function toggleExpressAiWhy() {
+      const panel = document.getElementById('expressAiWhyPanel');
+      panel.classList.toggle('hidden');
+    }
+
+    function acceptExpressAi() {
+      state.expressHighlightedRouteId = 'r1';
+      renderExpressRoutes();
+      openScheduleModal('r1', 'Ruta recomendada IA');
+      showToast('Recomendación IA aceptada. Lista para confirmar en tu calendario.');
+    }
+
+    function rejectExpressAi() {
+      document.getElementById('expressAiBox').classList.add('hidden');
+      document.getElementById('expressAiUndoBanner').classList.remove('hidden');
+      showToast('Sugerencia IA ocultada. Puedes deshacerlo si cambias de opinión.');
+    }
+
+    function undoExpressAiReject() {
+      document.getElementById('expressAiUndoBanner').classList.add('hidden');
+      document.getElementById('expressAiBox').classList.remove('hidden');
+      showToast('Recomendación IA restaurada.');
+    }
+
+    function toggleMultiFilter(group, value, btnEl) {
+      const list = state.expressFilters[group];
+      const idx = list.indexOf(value);
+      if (idx === -1) {
+        list.push(value);
+        btnEl.classList.remove('bg-[#FAF6F0]', 'text-[#0F4C5C]', 'border-[#E8DAC8]');
+        btnEl.classList.add('bg-[#EA580C]', 'text-white', 'border-[#EA580C]');
+      } else {
+        list.splice(idx, 1);
+        btnEl.classList.remove('bg-[#EA580C]', 'text-white', 'border-[#EA580C]');
+        btnEl.classList.add('bg-[#FAF6F0]', 'text-[#0F4C5C]', 'border-[#E8DAC8]');
+      }
+      applyExpressFilters();
+    }
+
+    function clearExpressSearch() {
+      document.getElementById('expressSearchInput').value = '';
+      applyExpressFilters();
+    }
+
+    function resetExpressFilters() {
+      state.expressFilters = { search: '', traffic: [], mode: [], maxTime: 'all' };
+      document.getElementById('expressSearchInput').value = '';
+      document.getElementById('maxTimeSelect').value = 'all';
+      document.querySelectorAll('.multi-chip').forEach((btn) => {
+        btn.classList.remove('bg-[#EA580C]', 'text-white', 'border-[#EA580C]');
+        btn.classList.add('bg-[#FAF6F0]', 'text-[#0F4C5C]', 'border-[#E8DAC8]');
+      });
+      applyExpressFilters();
+      showToast('Filtros restablecidos.');
+    }
+
+    function applyExpressFilters() {
+      const searchVal = document.getElementById('expressSearchInput').value.trim();
+      state.expressFilters.search = searchVal.toLowerCase();
+      state.expressFilters.maxTime = document.getElementById('maxTimeSelect').value;
+      document.getElementById('clearExpressSearchBtn').classList.toggle('hidden', !searchVal);
+      renderExpressRoutes();
+    }
+
+    function getTrafficBadgeClasses(traffic) {
+      if (traffic === 'Poco') return 'bg-[#E6F3F4] text-[#0F4C5C] border-[#0F4C5C]/20';
+      if (traffic === 'Mucho') return 'bg-[#FFF3E6] text-[#EA580C] border-[#F97316]/30';
+      return 'bg-[#FFEDD5] text-[#C2410C] border-[#EA580C]/40';
+    }
+
+    function renderExpressRoutes() {
+      const { search, traffic, mode, maxTime } = state.expressFilters;
+      const filtered = state.expressRoutes.filter((r) => {
+        const matchSearch = !search ||
+          r.name.toLowerCase().includes(search) ||
+          r.destination.toLowerCase().includes(search) ||
+          r.mode.toLowerCase().includes(search);
+        const matchTraffic = traffic.length === 0 || traffic.includes(r.traffic);
+        const matchMode = mode.length === 0 || mode.includes(r.mode);
+        const matchTime = maxTime === 'all' || r.duration <= Number(maxTime);
+        return matchSearch && matchTraffic && matchMode && matchTime;
+      });
+
+      const grid = document.getElementById('expressRoutesGrid');
+      const empty = document.getElementById('expressEmptyState');
+      document.getElementById('expressResultsCount').textContent = `Mostrando ${filtered.length} de ${state.expressRoutes.length} rutas`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map((r) => {
+        const isHighlighted = state.expressHighlightedRouteId === r.id;
+        return `
+          <article class="bg-white rounded-3xl overflow-hidden shadow-card border ${isHighlighted ? 'border-2 border-[#EA580C] ring-4 ring-[#F97316]/15' : 'border-[#E8DAC8]/80'} flex flex-col justify-between transition-all hover:shadow-soft">
+            <div>
+              <div class="relative">
+                ${getRouteSvg(r.svgType)}
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-[#0F4C5C] text-[11px] font-bold shadow-xs">
+                  ${r.mode}
+                </span>
+                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-extrabold border ${getTrafficBadgeClasses(r.traffic)}">
+                  Tráfico: ${r.traffic}
+                </span>
+              </div>
+
+              <div class="p-4 sm:p-5 space-y-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 class="font-display font-extrabold text-base text-[#0F4C5C] leading-snug">${r.name}</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Destino: <strong class="text-slate-700">${r.destination}</strong></p>
+                  </div>
+                  <div class="text-right shrink-0 bg-[#FFF3E6] px-2.5 py-1 rounded-xl border border-[#F97316]/25">
+                    <span class="font-display font-extrabold text-sm text-[#EA580C] block">${r.duration} min</span>
+                  </div>
+                </div>
+
+                <!-- Revelación progresiva -->
+                <div>
+                  <button
+                    type="button"
+                    onclick="toggleRouteDetail('${r.id}')"
+                    class="text-xs font-bold text-[#145E63] hover:text-[#EA580C] transition-colors"
+                  >
+                    Ver detalles ▾
+                  </button>
+                  <div id="detail-${r.id}" class="hidden mt-2 p-3 rounded-xl bg-[#FAF6F0] border border-[#E8DAC8] text-xs text-slate-600 space-y-1 animate-fade-up">
+                    <p><strong class="text-[#0F4C5C]">Distancia:</strong> ${r.distance}</p>
+                    <p><strong class="text-[#0F4C5C]">Consejo rápido:</strong> ${r.tip}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-4 pb-4 sm:px-5 sm:pb-5">
+              <button
+                type="button"
+                onclick="openScheduleModal('${r.id}')"
+                class="w-full py-2.5 px-4 rounded-xl bg-[#0F4C5C] hover:bg-[#145E63] text-white text-xs font-bold transition-colors"
+              >
+                Programar en calendario
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleRouteDetail(id) {
+      document.getElementById(`detail-${id}`).classList.toggle('hidden');
+    }
+
+    // Calendario Segmento 1
+    function renderExpressCalendar() {
+      const grid = document.getElementById('expressCalendarGrid');
+      let html = '<div class="h-10"></div>'; // Dic 1 2026 es Martes
+      for (let day = 1; day <= 31; day++) {
+        const events = state.expressSchedule.filter((e) => e.day === day);
+        const isSelected = state.expressSelectedDay === day;
+        html += `
+          <button
+            type="button"
+            onclick="selectExpressDay(${day})"
+            class="h-11 rounded-xl flex flex-col items-center justify-center text-xs font-bold transition-all border ${
+              isSelected
+                ? 'bg-[#EA580C] text-white border-[#EA580C] shadow-sm'
+                : 'bg-[#FAF6F0] hover:bg-[#FFF3E6] text-[#0F4C5C] border-[#E8DAC8]/70'
+            }"
+          >
+            <span>${day}</span>
+            ${events.length ? `<span class="w-1.5 h-1.5 rounded-full mt-0.5 ${isSelected ? 'bg-white' : 'bg-[#EA580C]'}"></span>` : ''}
+          </button>
+        `;
+      }
+      grid.innerHTML = html;
+
+      const dayEvents = state.expressSchedule.filter((e) => e.day === state.expressSelectedDay);
+      document.getElementById('expressSelectedDayTitle').textContent = `Día ${state.expressSelectedDay} de Diciembre`;
+      document.getElementById('expressSelectedDayBadge').textContent = `${dayEvents.length} ruta${dayEvents.length === 1 ? '' : 's'}`;
+
+      const listEl = document.getElementById('expressDayEventsList');
+      if (dayEvents.length === 0) {
+        listEl.innerHTML = '<p class="text-xs text-slate-500 py-4 text-center">No tienes rutas programadas para este día.</p>';
+      } else {
+        listEl.innerHTML = dayEvents.map((e) => `
+          <div class="bg-white rounded-xl p-3 border border-[#E8DAC8] flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-extrabold text-[#EA580C]">${e.time}</span>
+              <p class="text-xs font-bold text-[#0F4C5C]">${e.event}</p>
+              <p class="text-[11px] text-slate-500">${e.routeName} • ${e.destination}</p>
+            </div>
+            <button type="button" onclick="removeScheduledRoute('${e.id}')" class="text-xs text-slate-400 hover:text-rose-600 font-bold px-2 py-1" title="Eliminar">✕</button>
+          </div>
+        `).join('');
+      }
+      updateScheduledBadge();
+    }
+
+    function selectExpressDay(day) {
+      state.expressSelectedDay = day;
+      renderExpressCalendar();
+    }
+
+    function openScheduleModal(routeId = null, defaultEvent = '') {
+      const select = document.getElementById('schedRouteSelect');
+      select.innerHTML = state.expressRoutes.map((r) =>
+        `<option value="${r.id}">${r.name} (${r.destination} - ${r.duration} min)</option>`
+      ).join('');
+      if (routeId) select.value = routeId;
+      document.getElementById('schedDayInput').value = state.expressSelectedDay;
+      document.getElementById('schedEventName').value = defaultEvent;
+      document.getElementById('scheduleModal').classList.remove('hidden');
+    }
+
+    function closeScheduleModal() {
+      document.getElementById('scheduleModal').classList.add('hidden');
+    }
+
+    function saveScheduledRoute(e) {
+      e.preventDefault();
+      const routeId = document.getElementById('schedRouteSelect').value;
+      const route = state.expressRoutes.find((r) => r.id === routeId);
+      const day = Number(document.getElementById('schedDayInput').value);
+      const time = document.getElementById('schedTimeInput').value;
+      const eventName = document.getElementById('schedEventName').value.trim();
+
+      state.expressSchedule.push({
+        id: 's' + Date.now(),
+        day,
+        time,
+        event: eventName,
+        routeName: route.name,
+        destination: route.destination
+      });
+      state.expressSelectedDay = day;
+      closeScheduleModal();
+      renderExpressCalendar();
+      showToast(`Ruta programada para el ${day} de diciembre a las ${time}.`);
+    }
+
+    function removeScheduledRoute(id) {
+      state.expressSchedule = state.expressSchedule.filter((s) => s.id !== id);
+      renderExpressCalendar();
+      showToast('Ruta eliminada del calendario.');
+    }
+
+    // =========================================================================
+    // 5. SEGMENTO 2: CUIDADORES (PERFILES, IA CONFLICTOS, CALENDARIO Y GASTOS)
+    // =========================================================================
+    function renderFamilyProfiles() {
+      const container = document.getElementById('familyProfilesContainer');
+      container.innerHTML = state.familyProfiles.map((p) => {
+        const isSelected = state.familySelectedFilter === p.id;
+        return `
+          <button
+            type="button"
+            onclick="onFamilyFilterChange('${isSelected ? 'all' : p.id}')"
+            class="text-left p-4 rounded-2xl border transition-all ${
+              isSelected
+                ? 'bg-[#FFF3E6] border-[#EA580C] ring-2 ring-[#F97316]/20'
+                : 'bg-[#FAF6F0] border-[#E8DAC8] hover:bg-white'
+            }"
+          >
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-full text-white font-display font-extrabold flex items-center justify-center shrink-0" style="background-color: ${p.color}">
+                ${p.name.charAt(0)}
+              </span>
+              <div class="min-w-0">
+                <p class="font-display font-extrabold text-sm text-[#0F4C5C] truncate">${p.name}</p>
+                <p class="text-[11px] font-semibold text-slate-500">${p.relation}</p>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-600 mt-2.5 line-clamp-1">${p.note}</p>
+          </button>
+        `;
+      }).join('');
+
+      // Actualizar selectores
+      const optionsHtml = `<option value="all">Todos los familiares</option>` +
+        state.familyProfiles.map((p) => `<option value="${p.id}">Solo ${p.name} (${p.relation})</option>`).join('');
+      const calSelect = document.getElementById('familyCalendarFilterSelect');
+      calSelect.innerHTML = optionsHtml;
+      calSelect.value = state.familySelectedFilter;
+
+      const expFilter = document.getElementById('expenseProfileFilter');
+      const prevExp = expFilter.value || 'all';
+      expFilter.innerHTML = optionsHtml;
+      expFilter.value = prevExp;
+
+      const newExpProf = document.getElementById('newExpenseProfile');
+      newExpProf.innerHTML = state.familyProfiles.map((p) => `<option value="${p.id}">${p.name}</option>`).join('');
+    }
+
+    function openNewProfileModal() {
+      document.getElementById('newProfileModal').classList.remove('hidden');
+    }
+
+    function closeNewProfileModal() {
+      document.getElementById('newProfileModal').classList.add('hidden');
+    }
+
+    function saveNewFamilyProfile(e) {
+      e.preventDefault();
+      const name = document.getElementById('profNameInput').value.trim();
+      const relation = document.getElementById('profRelationInput').value.trim();
+      const color = document.getElementById('profColorInput').value;
+      const note = document.getElementById('profNoteInput').value.trim() || 'Rutina familiar personalizada';
+
+      const newId = 'p' + Date.now();
+      state.familyProfiles.push({ id: newId, name, relation, color, note });
+      e.target.reset();
+      closeNewProfileModal();
+      renderFamilyProfiles();
+      renderFamilyCalendar();
+      renderExpensesPanel();
+      showToast(`Perfil secundario "${name}" creado con éxito.`);
+    }
+
+    function renderFamilyConflicts() {
+      const c = state.familyConflict;
+      const badge = document.getElementById('familyConflictBadge');
+      const container = document.getElementById('familyConflictsContainer');
+
+      if (c.status === 'accepted') {
+        badge.textContent = '0 conflictos pendientes';
+        container.innerHTML = `
+          <div class="bg-white/10 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 border border-white/15">
+            <p class="text-xs sm:text-sm font-semibold">✓ Conflicto resuelto: la recogida de Mateo se movió a las 16:05 por Av. Santa Cruz.</p>
+            <button type="button" onclick="resetFamilyConflict()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold">Deshacer cambio</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (c.status === 'rejected') {
+        badge.textContent = 'Sugerencia descartada';
+        container.innerHTML = `
+          <div class="bg-white/10 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 border border-white/15">
+            <p class="text-xs sm:text-sm">Has mantenido los horarios originales sin cambios.</p>
+            <button type="button" onclick="resetFamilyConflict()" class="px-3 py-1.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-bold">Deshacer</button>
+          </div>
+        `;
+        return;
+      }
+
+      badge.textContent = '1 conflicto detectado';
+      container.innerHTML = `
+        <div class="bg-white text-slate-800 rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <h3 class="font-display font-extrabold text-sm sm:text-base text-[#0F4C5C]">${c.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-600">${c.description}</p>
+              <p class="text-xs sm:text-sm font-semibold text-[#EA580C] bg-[#FFF3E6] px-3 py-2 rounded-xl border border-[#F97316]/25">
+                Propuesta IA: ${c.suggestion}
+              </p>
+              <button type="button" onclick="document.getElementById('conflictDetailBox').classList.toggle('hidden')" class="text-xs font-bold text-[#145E63] hover:text-[#EA580C]">
+                Ver detalle del conflicto ▾
+              </button>
+              <p id="conflictDetailBox" class="hidden text-xs text-slate-500 bg-[#FAF6F0] p-2.5 rounded-xl border border-[#E8DAC8]">${c.details}</p>
+            </div>
+            <div class="flex sm:flex-row lg:flex-col gap-2 shrink-0 lg:w-48">
+              <button type="button" onclick="acceptFamilyConflict()" class="flex-1 py-2.5 px-4 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-bold transition-colors">
+                Aceptar recomendación
+              </button>
+              <button type="button" onclick="rejectFamilyConflict()" class="flex-1 py-2.5 px-4 rounded-xl bg-[#FAF6F0] hover:bg-[#F4ECE1] text-[#0F4C5C] border border-[#E8DAC8] text-xs font-bold transition-colors">
+                Rechazar
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function acceptFamilyConflict() {
+      state.familyConflict.status = 'accepted';
+      const mateoRoute = state.familyRoutes.find((r) => r.id === 'fr2');
+      if (mateoRoute) {
+        mateoRoute.time = '16:05';
+        mateoRoute.route = 'Av. Santa Cruz (Tráfico Poco)';
+      }
+      renderFamilyConflicts();
+      renderFamilyCalendar();
+      showToast('Horario reorganizado en el calendario familiar.');
+    }
+
+    function rejectFamilyConflict() {
+      state.familyConflict.status = 'rejected';
+      renderFamilyConflicts();
+      showToast('Recomendación rechazada. Puedes deshacerlo cuando quieras.');
+    }
+
+    function resetFamilyConflict() {
+      state.familyConflict.status = 'pending';
+      const mateoRoute = state.familyRoutes.find((r) => r.id === 'fr2');
+      if (mateoRoute) {
+        mateoRoute.time = '15:35';
+        mateoRoute.route = 'Av. Pardo y Aliaga';
+      }
+      renderFamilyConflicts();
+      renderFamilyCalendar();
+      showToast('Estado del conflicto restaurado.');
+    }
+
+    function onFamilyFilterChange(val) {
+      state.familySelectedFilter = val;
+      renderFamilyProfiles();
+      renderFamilyCalendar();
+    }
+
+    function renderFamilyCalendar() {
+      const grid = document.getElementById('familyCalendarGrid');
+      const visibleRoutes = state.familySelectedFilter === 'all'
+        ? state.familyRoutes
+        : state.familyRoutes.filter((r) => r.profileId === state.familySelectedFilter);
+
+      let html = '<div class="h-10"></div>';
+      for (let day = 1; day <= 31; day++) {
+        const dayRoutes = visibleRoutes.filter((r) => r.day === day);
+        const isSelected = state.familySelectedDay === day;
+        const dots = dayRoutes.slice(0, 3).map((r) => {
+          const prof = state.familyProfiles.find((p) => p.id === r.profileId);
+          return `<span class="w-1.5 h-1.5 rounded-full" style="background-color: ${isSelected ? '#FFFFFF' : (prof ? prof.color : '#0F4C5C')}"></span>`;
+        }).join('');
+
+        html += `
+          <button
+            type="button"
+            onclick="selectFamilyDay(${day})"
+            class="h-11 rounded-xl flex flex-col items-center justify-center text-xs font-bold transition-all border ${
+              isSelected
+                ? 'bg-[#0F4C5C] text-white border-[#0F4C5C]'
+                : 'bg-[#FAF6F0] hover:bg-[#FFF3E6] text-[#0F4C5C] border-[#E8DAC8]/70'
+            }"
+          >
+            <span>${day}</span>
+            <div class="flex gap-0.5 mt-0.5">${dots}</div>
+          </button>
+        `;
+      }
+      grid.innerHTML = html;
+
+      const selectedRoutes = visibleRoutes.filter((r) => r.day === state.familySelectedDay);
+      document.getElementById('familySelectedDayLabel').textContent = `Día ${state.familySelectedDay} de Diciembre`;
+      document.getElementById('familySelectedDayCount').textContent = `${selectedRoutes.length} ruta${selectedRoutes.length === 1 ? '' : 's'}`;
+
+      const listEl = document.getElementById('familyDayRoutesList');
+      if (selectedRoutes.length === 0) {
+        listEl.innerHTML = '<p class="text-xs text-slate-500 text-center py-3">Sin rutas programadas para este filtro y día.</p>';
+      } else {
+        listEl.innerHTML = selectedRoutes.map((r) => {
+          const prof = state.familyProfiles.find((p) => p.id === r.profileId) || { name: 'Familiar', color: '#0F4C5C' };
+          return `
+            <div class="bg-white rounded-xl p-3 border border-[#E8DAC8] flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-8 rounded-full shrink-0" style="background-color: ${prof.color}"></span>
+                <div>
+                  <p class="text-xs font-bold text-[#0F4C5C]">${r.time} — ${r.title}</p>
+                  <p class="text-[11px] text-slate-500">${prof.name} • Ruta: ${r.route}</p>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function selectFamilyDay(day) {
+      state.familySelectedDay = day;
+      renderFamilyCalendar();
+    }
+
+    // Resumen de Gastos Mensuales
+    function renderExpensesPanel() {
+      const filter = document.getElementById('expenseProfileFilter').value || 'all';
+      const filtered = filter === 'all'
+        ? state.expenses
+        : state.expenses.filter((e) => e.profileId === filter);
+
+      const totals = { Taxis: 0, Gasolina: 0, 'Otros factores': 0 };
+      filtered.forEach((e) => {
+        if (totals[e.category] !== undefined) totals[e.category] += e.amount;
+      });
+      const grandTotal = totals.Taxis + totals.Gasolina + totals['Otros factores'];
+      document.getElementById('monthlyExpenseTotal').textContent = `S/ ${grandTotal.toFixed(2)}`;
+
+      const categories = [
+        { name: 'Taxis', color: '#EA580C' },
+        { name: 'Gasolina', color: '#0F4C5C' },
+        { name: 'Otros factores', color: '#145E63' }
+      ];
+
+      document.getElementById('expenseBarsContainer').innerHTML = categories.map((cat) => {
+        const val = totals[cat.name];
+        const pct = grandTotal > 0 ? Math.round((val / grandTotal) * 100) : 0;
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-[#0F4C5C]">${cat.name}</span>
+              <span class="text-slate-600">S/ ${val.toFixed(2)} (${pct}%)</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-[#F4ECE1] overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-500" style="width: ${pct}%; background-color: ${cat.color}"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addMonthlyExpense(e) {
+      e.preventDefault();
+      const category = document.getElementById('newExpenseCategory').value;
+      const profileId = document.getElementById('newExpenseProfile').value;
+      const amount = parseFloat(document.getElementById('newExpenseAmount').value);
+      if (isNaN(amount) || amount <= 0) return;
+
+      state.expenses.push({ id: 'e' + Date.now(), profileId, category, amount });
+      document.getElementById('newExpenseAmount').value = '';
+      renderExpensesPanel();
+      showToast(`Gasto de S/ ${amount.toFixed(2)} registrado en ${category}.`);
+    }
+
+    // =========================================================================
+    // 6. SEGMENTO 3: MODO FÁCIL (GUÍA, TARJETAS VISUALES, PROGRESO Y CHAT VOZ)
+    // =========================================================================
+    function toggleEasyGuide() {
+      state.easyGuideVisible = !state.easyGuideVisible;
+      document.getElementById('easyGuideSection').classList.toggle('hidden', !state.easyGuideVisible);
+      document.getElementById('toggleGuideBtn').textContent = state.easyGuideVisible ? 'Ocultar guía' : 'Mostrar guía';
+    }
+
+    function renderEasyGuide() {
+      const step = state.easyGuideSteps[state.easyGuideStep];
+      document.getElementById('easyGuideStepCounter').textContent = `Paso ${state.easyGuideStep + 1} de ${state.easyGuideSteps.length}`;
+      document.getElementById('easyGuideContent').innerHTML = `
+        <div class="w-14 h-14 rounded-2xl bg-[#FFF3E6] text-[#EA580C] font-display font-extrabold text-2xl flex items-center justify-center shrink-0 border border-[#F97316]/30">
+          ${state.easyGuideStep + 1}
+        </div>
+        <div class="space-y-1">
+          <h3 class="font-display text-xl font-extrabold text-[#0F4C5C]">${step.title}</h3>
+          <p class="text-[18px] text-slate-600 leading-relaxed">${step.text}</p>
+        </div>
+      `;
+      document.getElementById('guidePrevBtn').disabled = state.easyGuideStep === 0;
+      document.getElementById('guidePrevBtn').classList.toggle('opacity-40', state.easyGuideStep === 0);
+      document.getElementById('guideNextBtn').textContent = state.easyGuideStep === 2 ? '¡Entendido! ✓' : 'Siguiente →';
+    }
+
+    function changeEasyGuideStep(delta) {
+      const next = state.easyGuideStep + delta;
+      if (next >= state.easyGuideSteps.length) {
+        toggleEasyGuide();
+        showToast('¡Genial! Puedes abrir la guía cuando necesites.');
+        return;
+      }
+      if (next >= 0) {
+        state.easyGuideStep = next;
+        renderEasyGuide();
+      }
+    }
+
+    function renderEasyVisualCards() {
+      const cards = [
+        {
+          id: 'rapida',
+          title: 'Ruta más rápida',
+          desc: 'Llega pronto y sin rodeos',
+          svg: `<svg viewBox="0 0 120 72" class="w-full h-24 rounded-2xl bg-[#FFF3E6]" aria-hidden="true"><path d="M58 10 L36 40 H56 L50 62 L84 30 H62 Z" fill="#EA580C"/></svg>`
+        },
+        {
+          id: 'bonita',
+          title: 'Ruta más bonita',
+          desc: 'Parques, árboles y vista al mar',
+          svg: `<svg viewBox="0 0 120 72" class="w-full h-24 rounded-2xl bg-[#E6F3F4]" aria-hidden="true"><circle cx="32" cy="24" r="11" fill="#F97316"/><circle cx="76" cy="34" r="18" fill="#145E63"/><rect x="73" y="48" width="6" height="16" fill="#7C2D12"/><path d="M0 62 Q60 48 120 62 L120 72 L0 72 Z" fill="#0F4C5C"/></svg>`
+        },
+        {
+          id: 'nueva',
+          title: 'Ruta nueva',
+          desc: 'Descubre un camino diferente',
+          svg: `<svg viewBox="0 0 120 72" class="w-full h-24 rounded-2xl bg-[#FAF6F0]" aria-hidden="true"><circle cx="60" cy="36" r="22" fill="none" stroke="#0F4C5C" stroke-width="4"/><polygon points="60,18 68,36 60,54 52,36" fill="#EA580C"/></svg>`
+        },
+        {
+          id: 'azar',
+          title: 'Ruta al azar',
+          desc: 'Déjanos sorprenderte hoy',
+          svg: `<svg viewBox="0 0 120 72" class="w-full h-24 rounded-2xl bg-[#FFEDD5]" aria-hidden="true"><rect x="38" y="14" width="44" height="44" rx="10" fill="#0F4C5C"/><circle cx="50" cy="26" r="4" fill="#FAF6F0"/><circle cx="70" cy="26" r="4" fill="#FAF6F0"/><circle cx="60" cy="36" r="4" fill="#F97316"/><circle cx="50" cy="46" r="4" fill="#FAF6F0"/><circle cx="70" cy="46" r="4" fill="#FAF6F0"/></svg>`
+        }
+      ];
+
+      document.getElementById('easyVisualCardsGrid').innerHTML = cards.map((c) => {
+        const active = state.easySelectedCard === c.id;
+        return `
+          <button
+            type="button"
+            onclick="selectEasyRouteCard('${c.id}')"
+            class="text-left p-5 rounded-3xl bg-white border-2 transition-all space-y-3 ${
+              active
+                ? 'border-[#EA580C] ring-4 ring-[#F97316]/20 shadow-soft'
+                : 'border-[#E8DAC8] hover:border-[#0F4C5C]'
+            }"
+          >
+            ${c.svg}
+            <div>
+              <h3 class="font-display text-xl font-extrabold text-[#0F4C5C]">${c.title}</h3>
+              <p class="text-[17px] text-slate-600 mt-0.5">${c.desc}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectEasyRouteCard(cardId) {
+      state.easySelectedCard = cardId;
+      state.easyCompletedSteps = 0;
+      renderEasyVisualCards();
+      renderEasyProgress();
+      showToast('Ruta cargada en tu barra de progreso.');
+    }
+
+    function renderEasyProgress() {
+      const route = state.easyRoutesMap[state.easySelectedCard];
+      const total = route.steps.length;
+      const done = state.easyCompletedSteps;
+      const pct = Math.round((done / total) * 100);
+
+      document.getElementById('easyActiveRouteTitle').textContent = route.title;
+      document.getElementById('easyProgressStatusText').textContent = done === total
+        ? '¡Felicidades! Completaste toda la ruta'
+        : `${done} de ${total} puntos completados`;
+      document.getElementById('easyProgressPercent').textContent = `${pct}%`;
+      document.getElementById('easyProgressBarFill').style.width = `${pct}%`;
+
+      document.getElementById('easyStepsList').innerHTML = route.steps.map((stepText, idx) => {
+        const isDone = idx < done;
+        const isCurrent = idx === done;
+        return `
+          <button
+            type="button"
+            onclick="setEasyProgressTo(${idx + 1})"
+            class="w-full text-left p-4 rounded-2xl border-2 flex items-center gap-4 transition-all ${
+              isDone
+                ? 'bg-[#0F4C5C] text-white border-[#0F4C5C]'
+                : isCurrent
+                  ? 'bg-[#FFF3E6] text-[#0F4C5C] border-[#EA580C]'
+                  : 'bg-[#FAF6F0] text-slate-700 border-[#E8DAC8]'
+            }"
+          >
+            <span class="w-10 h-10 rounded-full flex items-center justify-center font-display font-extrabold text-lg shrink-0 ${
+              isDone
+                ? 'bg-[#EA580C] text-white'
+                : isCurrent
+                  ? 'bg-[#EA580C] text-white'
+                  : 'bg-white text-[#0F4C5C] border border-[#E8DAC8]'
+            }">
+              ${isDone ? '✓' : idx + 1}
+            </span>
+            <span class="text-[18px] font-bold leading-snug">${stepText}</span>
+          </button>
+        `;
+      }).join('');
+
+      const advBtn = document.getElementById('easyAdvanceBtn');
+      if (done >= total) {
+        advBtn.textContent = '🎉 ¡Llegaste a tu destino! Toca para reiniciar';
+      } else {
+        advBtn.textContent = `✓ Ya llegué al punto ${done + 1}`;
+      }
+    }
+
+    function setEasyProgressTo(stepNum) {
+      state.easyCompletedSteps = stepNum;
+      renderEasyProgress();
+    }
+
+    function advanceEasyStep() {
+      const total = state.easyRoutesMap[state.easySelectedCard].steps.length;
+      if (state.easyCompletedSteps >= total) {
+        resetEasyProgress();
+        return;
+      }
+      state.easyCompletedSteps += 1;
+      renderEasyProgress();
+      if (state.easyCompletedSteps === total) {
+        showToast('¡Excelente! Completaste todo tu recorrido.');
+      }
+    }
+
+    function resetEasyProgress() {
+      state.easyCompletedSteps = 0;
+      renderEasyProgress();
+      showToast('Recorrido reiniciado.');
+    }
+
+    // IA Conversacional por Voz o Texto
+    function renderEasyChat() {
+      const box = document.getElementById('easyChatMessages');
+      box.innerHTML = state.easyChat.map((m) => `
+        <div class="flex ${m.sender === 'user' ? 'justify-end' : 'justify-start'}">
+          <div class="max-w-[85%] rounded-2xl px-4 py-3 text-[18px] leading-relaxed ${
+            m.sender === 'user'
+              ? 'bg-[#EA580C] text-white font-semibold'
+              : 'bg-[#FAF6F0] text-[#0F4C5C] border border-[#E8DAC8]'
+          }">
+            ${m.text}
+          </div>
+        </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function handleEasyChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('easyChatInput');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      sendEasyChat(text);
+    }
+
+    function sendEasyChat(userText) {
+      state.easyChat.push({ sender: 'user', text: userText });
+      const lower = userText.toLowerCase();
+      let reply = 'Claro que sí, estoy aquí para ayudarte. Puedes tocar una de las 4 tarjetas de arriba o decirme si quieres una ruta rápida o bonita.';
+
+      if (lower.includes('bonito') || lower.includes('bonita') || lower.includes('parque')) {
+        selectEasyRouteCard('bonita');
+        reply = '¡Qué buena elección! Ya te cargué la "Ruta más bonita" hacia el Malecón del Amor en tu barra de progreso. Solo sigue el punto 1.';
+      } else if (lower.includes('rápida') || lower.includes('rapida') || lower.includes('pronto')) {
+        selectEasyRouteCard('rapida');
+        reply = 'Listo, ya activé la "Ruta más rápida" hacia el Mercado Central. Cada vez que avances, toca el botón naranja.';
+      } else if (lower.includes('dónde') || lower.includes('donde') || lower.includes('voy')) {
+        const route = state.easyRoutesMap[state.easySelectedCard];
+        const nextStep = route.steps[state.easyCompletedSteps] || '¡Ya llegaste al destino!';
+        reply = `Vas en "${route.title}". Llevas ${state.easyCompletedSteps} de ${route.steps.length} puntos. Tu siguiente paso es: ${nextStep}`;
+      } else if (lower.includes('ayuda') || lower.includes('usar')) {
+        state.easyGuideVisible = true;
+        document.getElementById('easyGuideSection').classList.remove('hidden');
+        reply = 'Con mucho gusto. Volví a mostrar la guía de 3 pasos arriba para que la veas con calma. ¡No hay apuro!';
+      }
+
+      setTimeout(() => {
+        state.easyChat.push({ sender: 'ai', text: reply });
+        renderEasyChat();
+      }, 350);
+      renderEasyChat();
+    }
+
+    function toggleVoiceAssistant() {
+      const listeningBar = document.getElementById('voiceListeningBar');
+      const micLabel = document.getElementById('voiceMicLabel');
+
+      if (state.easyListening) {
+        state.easyListening = false;
+        listeningBar.classList.add('hidden');
+        micLabel.textContent = 'Hablar por voz';
+        return;
+      }
+
+      state.easyListening = true;
+      listeningBar.classList.remove('hidden');
+      micLabel.textContent = 'Escuchando...';
+
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SpeechRecognition) {
+        try {
+          const rec = new SpeechRecognition();
+          rec.lang = 'es-PE';
+          rec.onresult = (event) => {
+            const transcript = event.results[0][0].transcript;
+            state.easyListening = false;
+            listeningBar.classList.add('hidden');
+            micLabel.textContent = 'Hablar por voz';
+            sendEasyChat(transcript);
+          };
+          rec.onerror = () => simulateVoiceFallback();
+          rec.start();
+          return;
+        } catch (err) {
+          simulateVoiceFallback();
+          return;
+        }
+      }
+      simulateVoiceFallback();
+    }
+
+    function simulateVoiceFallback() {
+      setTimeout(() => {
+        if (!state.easyListening) return;
+        state.easyListening = false;
+        document.getElementById('voiceListeningBar').classList.add('hidden');
+        document.getElementById('voiceMicLabel').textContent = 'Hablar por voz';
+        sendEasyChat('Quiero ir a un lugar bonito');
+      }, 1800);
+    }
+
+    // =========================================================================
+    // 7. INICIALIZACIÓN AL CARGAR LA PÁGINA
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderExpressRoutes();
+      renderExpressCalendar();
+      renderFamilyProfiles();
+      renderFamilyConflicts();
+      renderFamilyCalendar();
+      renderExpensesPanel();
+      renderEasyGuide();
+      renderEasyVisualCards();
+      renderEasyProgress();
+      renderEasyChat();
+    });
+  </script>
+</body>
+</html>
